@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basmala Taha digital twin</title>
+<meta name="claude:search" content="Interactive portfolio of Basmala Taha, AI engineer and researcher. A particle hologram built from her photograph guides visitors through her research domains, live project demos, publications, a skills knowledge graph, a career timeline and contact links. Dark navy scene with teal, indigo and amber light. Personal website, researcher portfolio, digital twin.">
+<meta name="description" content="Basmala Taha is an AI engineer and researcher working on reinforcement learning, digital twins, autonomous IoT, computational biology and biomedical AI. Explore her research with her living digital twin.">
+<meta name="author" content="Basmala Taha">
+<meta name="theme-color" content="#05080f">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Basmala Taha, AI engineer and researcher">
+<meta property="og:description" content="A living digital twin that walks you through her research, experiments and the systems she builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="booting" data-view="home">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="atmo" aria-hidden="true"><i class="shaft s1"></i><i class="shaft s2"></i><i class="grain"></i></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="boot" role="status" aria-live="polite">
+  <ol id="boot-log"></ol>
+  <button type="button" id="boot-skip">Skip intro</button>
+</div>
+
+<header class="top">
+  <button type="button" class="brand" data-go="home" aria-label="Basmala Taha, back to the twin">
+    <span class="brand-n">Basmala Taha</span>
+    <span class="brand-r">AI engineer · researcher</span>
+  </button>
+  <div class="top-r">
+    <span class="status"><i></i><span id="status-text">twin online</span></span>
+    <button type="button" class="ask" id="ask-btn" aria-expanded="false" aria-controls="chat">Ask the twin</button>
+  </div>
+</header>
+
+<div class="twinline" id="twinline" hidden>
+  <span class="ava" id="ava" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></span>
+  <p id="tl-text" aria-live="polite"></p>
+</div>
+
+<div id="labels" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section class="view on" id="v-home" aria-label="Home">
+    <div class="hero">
+      <p class="eyebrow"><span class="tick"></span>Living digital twin · v2026.12</p>
+      <h1>Basmala <em>Taha</em></h1>
+      <p class="role">AI engineer and researcher. Reinforcement learning, digital twins, computational biology.</p>
+      <p class="say" id="say-home" aria-live="polite"></p>
+      <p class="hint" id="home-hint">Choose a node, or touch the twin.</p>
+    </div>
+    <nav class="orbit" id="orbit" aria-label="Explore the portfolio"></nav>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about" aria-label="About" hidden>
+    <div class="col-r scroll" id="about-body"></div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="view explorer" id="v-research" aria-label="Research universe" hidden>
+    <div class="rail" id="research-rail"></div>
+    <aside class="detail" id="research-detail" hidden></aside>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="view" id="v-projects" aria-label="Projects" hidden>
+    <div class="lab scroll">
+      <div class="lab-tabs" id="proj-tabs" role="tablist" aria-label="Projects"></div>
+      <div class="lab-body">
+        <div class="bench panel" id="bench">
+          <div class="bench-head"><span class="mono" id="bench-title">Live demo</span><span class="mono dim" id="bench-state"></span></div>
+          <canvas id="demo" width="720" height="420" role="img" aria-label="Interactive demonstration"></canvas>
+          <div class="bench-ctl" id="bench-ctl"></div>
+          <p class="bench-note" id="bench-note"></p>
+        </div>
+        <article class="dossier" id="dossier"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="view explorer" id="v-publications" aria-label="Publications" hidden>
+    <div class="rail" id="pub-rail"></div>
+    <aside class="detail" id="pub-detail" hidden></aside>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="view explorer" id="v-skills" aria-label="Skills knowledge graph" hidden>
+    <div class="rail" id="skill-rail"></div>
+    <aside class="detail" id="skill-detail" hidden></aside>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="view" id="v-journey" aria-label="Experience and leadership" hidden>
+    <div class="journey">
+      <article class="station panel" id="station" aria-live="polite"></article>
+      <div class="j-ctl">
+        <button type="button" id="j-prev" aria-label="Previous step">←</button>
+        <input type="range" id="j-range" min="0" max="12" step="1" value="0" aria-label="Position on the timeline">
+        <button type="button" id="j-next" aria-label="Next step">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" id="v-contact" aria-label="Contact" hidden>
+    <div class="col-r scroll" id="contact-body"></div>
+  </section>
+
+</main>
+
+<nav class="dock" id="dock" aria-label="Sections" hidden></nav>
+
+<aside id="chat" aria-label="Talk to the digital twin" hidden>
+  <header>
+    <div><strong>Talk to the twin</strong><span class="mono dim" id="chat-mode">grounded in her CV</span></div>
+    <button type="button" id="chat-close" aria-label="Close conversation">×</button>
+  </header>
+  <div id="chat-log" role="log" aria-live="polite"></div>
+  <div class="chat-sug" id="chat-sug"></div>
+  <form id="chat-form" autocomplete="off">
+    <label class="vh" for="chat-in">Your question</label>
+    <input id="chat-in" type="text" placeholder="Ask about her research, papers, skills…" maxlength="300">
+    <button type="submit" id="chat-send">Send</button>
+  </form>
+  <p class="chat-foot" id="chat-foot"></p>
+</aside>
+
+<noscript>
+  <div class="nojs">
+    <h1>Basmala Taha</h1>
+    <p>AI engineer and researcher. This portfolio is interactive and needs JavaScript.</p>
+    <p>Email: basmala.taha@ejust.edu.eg · <a href="https://www.linkedin.com/in/basmala-taha-796a701b2/">LinkedIn</a> · <a href="https://github.com/BasmalaTahaa">GitHub</a></p>
+  </div>
+</noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/twin-image.js"></script>
+<script src="js/data.js"></script>
+<script src="js/twin.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
